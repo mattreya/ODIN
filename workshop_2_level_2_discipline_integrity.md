@@ -1,7 +1,7 @@
 # Workshop 2: Automated Pipeline Hardening, DAST & Cryptographic Provenance (SPVS Level 2)
 ## O.D.I.N. Pillars: Discipline & Integrity
 
-**Course:** SEC460 / DevSecOps Advanced Topics  
+**Track:** DevSecOps Advanced Topics  
 **Level:** SPVS Level 2 (Advanced Pipeline Hardening & Build Integrity)  
 **Duration:** 4.0 Hours (Hands-on Workshop)  
 **Author:** Matt Raio  
@@ -102,7 +102,7 @@ class PreExecutionHook:
 
 class PostExecutionHook:
     """Deterministic tool call validation before execution."""
-    ALLOWED_DOMAINS = ["api.internal.company.com"]
+    ALLOWED_DOMAINS = ["api.internal.example.com"]
     
     @classmethod
     def validate_tool_call(cls, tool_name: str, args: dict) -> bool:

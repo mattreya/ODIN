@@ -81,7 +81,7 @@ class PostExecutionHook:
     Discipline: Deterministic Post-Execution Tool Call & Egress Validator.
     Ensures agent parameters strictly comply with allowlists and schemas.
     """
-    ALLOWED_HTTP_DOMAINS = ["api.internal.company.com", "services.secure.local"]
+    ALLOWED_HTTP_DOMAINS = ["api.internal.example.com", "services.internal.example.com"]
     ALLOWED_SQL_COMMANDS = ["SELECT", "EXPLAIN"]
 
     @classmethod

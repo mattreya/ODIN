@@ -1,7 +1,7 @@
 # Workshop 1: Foundations of Secure Agentic Pipelines (SPVS Level 1)
 ## O.D.I.N. Pillars: Order & Discipline
 
-**Course:** SEC460 / DevSecOps Advanced Topics  
+**Track:** DevSecOps Advanced Topics  
 **Level:** SPVS Level 1 (Basic Pipeline Security Hygiene)  
 **Duration:** 3.5 Hours (Hands-on Workshop)  
 **Author:** Matt Raio  

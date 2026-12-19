@@ -41,7 +41,7 @@ The same four pillars govern both engineers **building autonomous agents** and d
 | Track | Duration | Audience & Format | Entry Point |
 | :--- | :--- | :--- | :--- |
 | **90-Minute Practitioner Path** | 90 min core *(~102m facilitated; 44m + 60m split)* | Software engineers & DevSecOps teams wanting a fast, 83% hands-on O.D.I.N. on-ramp | **[`learning_path_90min_guide.md`](learning_path_90min_guide.md)** |
-| **SPVS Levels 1–3 Workshop Series** | 12 hours *(3 workshops + capstone walkthrough)* | DevSecOps engineers, AI/MLOps architects & graduate courses (SEC460) building full pipeline gates | **[`workshops_overview.md`](workshops_overview.md)** |
+| **SPVS Levels 1–3 Workshop Series** | 12 hours *(3 workshops + capstone walkthrough)* | DevSecOps engineers, AI/MLOps architects, graduate & practitioner courses building full pipeline gates | **[`workshops_overview.md`](workshops_overview.md)** |
 
 ---
 

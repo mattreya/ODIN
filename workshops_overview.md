@@ -5,7 +5,7 @@
 **Author & Course Architect:** Matt Raio  
 **Framework:** O.D.I.N. (Order, Discipline, Integrity, Neutrality)  
 **Standard:** OWASP Secure Pipeline Verification Standard (SPVS) v1.0  
-**Target Audience:** DevSecOps Engineers, AI/MLOps Architects, Security Engineers, Graduate Students (SEC460)  
+**Target Audience:** DevSecOps Engineers, AI/MLOps Architects, Security Engineers, Graduate & Practitioner Students  
 
 ---
 

@@ -1,7 +1,7 @@
 # Workshop 3: Comprehensive Attestation, Multi-Model Peer Review & Runtime Governance (SPVS Level 3)
 ## O.D.I.N. Pillars: Integrity & Neutrality
 
-**Course:** SEC460 / DevSecOps Advanced Topics  
+**Track:** DevSecOps Advanced Topics  
 **Level:** SPVS Level 3 (Comprehensive Attestation, Zero-Trust Runtime & Neutrality)  
 **Duration:** 4.5 Hours (Hands-on Workshop)  
 **Author:** Matt Raio  

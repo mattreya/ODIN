@@ -2,7 +2,7 @@
 ## The Complete O.D.I.N. & OWASP SPVS Implementation Guide
 
 **Author & Professor:** Matt Raio  
-**Course:** SEC460 / DevSecOps Advanced Topics  
+**Track:** DevSecOps Advanced Topics  
 **Framework:** O.D.I.N. (Order, Discipline, Integrity, Neutrality)  
 **Standard:** OWASP Secure Pipeline Verification Standard (SPVS) Levels 1–3  
 

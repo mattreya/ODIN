@@ -2,7 +2,7 @@
 
 **Framework:** O.D.I.N. (Order, Discipline, Integrity, Neutrality)  
 **Standard Alignment:** OWASP Secure Pipeline Verification Standard (SPVS) Levels 1–3  
-**Format:** 10 modular units — **5 × 3m concept briefings** + **5 × 15m hands-on Break/Fix labs** (**83% hands on**)  
+**Format:** 10 modular units — **5 × 3m concept briefings** + **5 × 15m hands-on exploit-and-fix labs** (**83% hands on**)  
 **Timing:** **90 min** core content · **~102 min** facilitated single sitting · **44 min + 60 min** two-block split  
 
 This guide organizes securing agentic AI into a clear, four-pillar progression for both **engineers building autonomous agents** and **developers working alongside coding agents**. It serves as the hands-on practitioner on-ramp to the full 12-hour SPVS Levels 1–3 workshop series in [`workshops_overview.md`](workshops_overview.md).
@@ -65,27 +65,27 @@ Every module maps cleanly to both personas — **Building Agents (Runtime)** and
 
 | # | Pillar | Module Title | Format & Min | Building Agents *(Runtime Feature)* | Using Coding Agents *(Daily Dev Workflow)* |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| **1** | **O** | Map Trust Boundaries and Threats Before You Build | Concept · 3m | STRIDE-style trust-boundary map over tool & memory flow | Map what repos, secrets, and terminals a coding agent can reach |
-| **2** | **O** | Enforcing Environment Boundaries for AI Agents | **Break/Fix · 15m** | Stop an ops agent from silently targeting prod; add approval gates | Prevent coding agents from executing commands with prod credentials |
-| **3** | **D** | Build Security Testing into Your Pipeline | Concept · 3m | Place SAST/DAST gates on prompt templates, tool schemas & code | Ensure AI-generated PRs pass the same automated CI gates as human PRs |
-| **4** | **D** | Treat What Your Agent Reads as Untrusted | Concept · 3m | Treat RAG docs & tool outputs as adversarial data | Treat external READMEs, issues & dependency docs read by agents as untrusted |
-| **5** | **D** | AI/LLM \| Prompt Injection | **Break/Fix · 15m** | Exploit & mitigate direct/indirect prompt injection in staging | Recognize how injected instructions hijack tool calls inside an IDE agent |
+| **1** | **O** | Trust Boundaries & Agent Threat Modeling | Concept · 3m | STRIDE-style trust-boundary map over tool & memory flow | Map what repos, secrets, and terminals a coding agent can reach |
+| **2** | **O** | Enforcing Environment & Approval Boundaries | **Hands-On Lab · 15m** | Stop an ops agent from silently targeting prod; add approval gates | Prevent coding agents from executing commands with prod credentials |
+| **3** | **D** | Security Testing in Agentic CI/CD Pipelines | Concept · 3m | Place SAST/DAST gates on prompt templates, tool schemas & code | Ensure AI-generated PRs pass the same automated CI gates as human PRs |
+| **4** | **D** | Untrusted Inputs & Indirect Prompt Injection | Concept · 3m | Treat RAG docs & tool outputs as adversarial data | Treat external READMEs, issues & dependency docs read by agents as untrusted |
+| **5** | **D** | Exploiting & Mitigating Prompt Injection | **Hands-On Lab · 15m** | Exploit & mitigate direct/indirect prompt injection in staging | Recognize how injected instructions hijack tool calls inside an IDE agent |
 
-*Part 1 closes on a hands-on Break/Fix win after teaching indirect injection (M4) ahead of the injection lab (M5).*
+*Part 1 closes on a hands-on Exploit & Fix win after teaching indirect injection (M4) ahead of the injection lab (M5).*
 
 ### Part 2 — Prove & Independently Halt: Integrity & Neutrality *(51 min core)*
 
 | # | Pillar | Module Title | Format & Min | Building Agents *(Runtime Feature)* | Using Coding Agents *(Daily Dev Workflow)* |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| **6** | **I** *(Build)* | Confirm Every Package Before It's Installed | Concept · 3m | Lock down dependency resolution in agent build images | Catch hallucinated ("slopsquatted") packages before an agent auto-installs them |
-| **7** | **I** *(Build)* | AI/LLM \| Supply Chain Vulnerabilities | **Break/Fix · 15m** | Harden downstream LLM components per SPVS thinking | Verify provenance of third-party plugins, models, and agent skills |
+| **6** | **I** *(Build)* | Package Verification & Slopsquatting Defense | Concept · 3m | Lock down dependency resolution in agent build images | Catch hallucinated ("slopsquatted") packages before an agent auto-installs them |
+| **7** | **I** *(Build)* | Hardening the LLM & Agent Supply Chain | **Hands-On Lab · 15m** | Harden downstream LLM components per SPVS thinking | Verify provenance of third-party plugins, models, and agent skills |
 | — | *Reset* | *Build → Runtime Integrity Micro-Break* | *Bridge · 2m* | *Reset between labs: shift from "prove what shipped" to "prove what ran"* | *Connect supply-chain checks to ongoing session observability* |
-| **8** | **I** *(Runtime)* | Security Logging and Monitoring Failures \| Insufficient Logging | **Break/Fix · 15m** | Capture prompt, response & tool-call telemetry (CWE-778) | Maintain an audit trail of AI-assisted changes and automated tool actions |
+| **8** | **I** *(Runtime)* | Execution Logging & Audit Telemetry (CWE-778) | **Hands-On Lab · 15m** | Capture prompt, response & tool-call telemetry (CWE-778) | Maintain an audit trail of AI-assisted changes and automated tool actions |
 | — | *Bridge* | *Integrity → Neutrality Intro* | *Bridge · 2m* | *Introduce Neutrality before Lab 9: turn passive logs into active halts* | *Frame independent verification: "never let an agent grade its own homework"* |
-| **9** | **N** | AI/LLM \| Unbounded Consumption | **Break/Fix · 15m** | Enforce threshold-based circuit breakers on runaway loops/tokens | Put cost, step, and loop caps on autonomous coding sessions |
-| **10** | **N** | Own Every Line You Merge, Including AI-Written Code | Concept · 3m | Forward link to **Multi-Model Peer Review & drift monitoring** (Workshop 3) | Independently verify AI diffs at 4 critical gates instead of trusting confidence |
+| **9** | **N** | Circuit Breakers for Runaway Consumption & Loops | **Hands-On Lab · 15m** | Enforce threshold-based circuit breakers on runaway loops/tokens | Put cost, step, and loop caps on autonomous coding sessions |
+| **10** | **N** | Independent Verification of AI-Authored Code | Concept · 3m | Forward link to **Multi-Model Peer Review & drift monitoring** (Workshop 3) | Independently verify AI diffs at 4 critical gates instead of trusting confidence |
 
-**Core Totals:** 5 concept briefings (15m) + 5 Break/Fix labs (75m) = **90 min core (83% hands on)** · Part 1 = 39m · Part 2 = 51m.
+**Core Totals:** 5 concept briefings (15m) + 5 Hands-On Labs (75m) = **90 min core (83% hands on)** · Part 1 = 39m · Part 2 = 51m.
 
 ---
 
@@ -148,21 +148,21 @@ Read these live between modules or paste them as section intros in any LMS or co
 | Clock | Duration | Activity | Pillar / Note |
 | :--- | :---: | :--- | :--- |
 | `00:00–00:03` | 3m | **Lesson 0 Kickoff** (6 Components, Lethal Trifecta, 4 Questions) | Anchor |
-| `00:03–00:06` | 3m | Card 1 + **M1** *Map Trust Boundaries and Threats Before You Build* | Order |
-| `00:06–00:21` | 15m | **M2** *Enforcing Environment Boundaries for AI Agents* (Break/Fix) | Order |
+| `00:03–00:06` | 3m | Card 1 + **M1** *Trust Boundaries & Agent Threat Modeling* | Order |
+| `00:06–00:21` | 15m | **M2** *Enforcing Environment & Approval Boundaries* (Hands-On Lab) | Order |
 | `00:21–00:22` | 1m | Card 2 *(Order → Discipline)* | Transition |
-| `00:22–00:25` | 3m | **M3** *Build Security Testing into Your Pipeline* | Discipline |
-| `00:25–00:28` | 3m | **M4** *Treat What Your Agent Reads as Untrusted* | Discipline |
+| `00:22–00:25` | 3m | **M3** *Security Testing in Agentic CI/CD Pipelines* | Discipline |
+| `00:25–00:28` | 3m | **M4** *Untrusted Inputs & Indirect Prompt Injection* | Discipline |
 | `00:28–00:29` | 1m | Card 3 *(Untrusted input → Lab)* | Transition |
-| `00:29–00:44` | 15m | **M5** *AI/LLM \| Prompt Injection* (Break/Fix) | Discipline |
+| `00:29–00:44` | 15m | **M5** *Exploiting & Mitigating Prompt Injection* (Hands-On Lab) | Discipline |
 | `00:44–00:45` | 1m | Card 4 *(Entering Part 2: Integrity)* | Transition |
-| `00:45–00:48` | 3m | **M6** *Confirm Every Package Before It's Installed* | Integrity |
-| `00:48–01:03` | 15m | **M7** *AI/LLM \| Supply Chain Vulnerabilities* (Break/Fix) | Integrity |
+| `00:45–00:48` | 3m | **M6** *Package Verification & Slopsquatting Defense* | Integrity |
+| `00:48–01:03` | 15m | **M7** *Hardening the LLM & Agent Supply Chain* (Hands-On Lab) | Integrity |
 | `01:03–01:05` | 2m | **Card 5 Micro-Break** *(Build → Runtime Integrity)* | Reset |
-| `01:05–01:20` | 15m | **M8** *Security Logging and Monitoring Failures \| Insufficient Logging* (Break/Fix) | Integrity |
+| `01:05–01:20` | 15m | **M8** *Execution Logging & Audit Telemetry (CWE-778)* (Hands-On Lab) | Integrity |
 | `01:20–01:22` | 2m | **Card 6** *(Integrity → Neutrality)* | Transition |
-| `01:22–01:37` | 15m | **M9** *AI/LLM \| Unbounded Consumption* (Break/Fix) | Neutrality |
-| `01:37–01:40` | 3m | **M10** *Own Every Line You Merge, Including AI-Written Code* | Neutrality |
+| `01:22–01:37` | 15m | **M9** *Circuit Breakers for Runaway Consumption & Loops* (Hands-On Lab) | Neutrality |
+| `01:37–01:40` | 3m | **M10** *Independent Verification of AI-Authored Code* | Neutrality |
 | `01:40–01:42` | 2m | **Card 7** *(Close + Go Deeper)* | Wrap-Up |
 
 ### Option B — Two-Block Split *(44 min + 60 min)*
