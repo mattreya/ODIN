@@ -1,3 +1,5 @@
+<p align="center"><img src="ODIN.jpeg" alt="O.D.I.N. — Securing Agentic AI" width="100%" /></p>
+
 # O.D.I.N. in Practice: 90-Minute Practitioner Learning Path & Facilitator Guide
 
 **Framework:** O.D.I.N. (Order, Discipline, Integrity, Neutrality)  
@@ -190,3 +192,5 @@ Read these live between modules or paste them as section intros in any LMS or co
 | **Neutrality** (M9–M10) | [Workshop 3 (SPVS L3)](workshop_3_level_3_integrity_neutrality.md) | [`agent_runtime.py`](agent_runtime.py) (`CircuitBreakerManager`), [`peer_review_evaluator.py`](peer_review_evaluator.py) | Loop/cost/mutation/HITL circuit breakers, Multi-Model Peer Review evaluator (≥ 0.85 gate), drift monitoring |
 
 > **Scope note:** Platform-level controls — **SLSA Level 3 provenance, hermetic builds, cryptographic attestation of runtime images, and automated multi-model peer-review infrastructure** — are practiced in Workshops 2–3 and the CI pipeline, not crammed into the 90-minute introductory path.
+
+<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="120" /></p>

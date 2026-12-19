@@ -1,7 +1,9 @@
+<p align="center"><img src="ODIN.jpeg" alt="O.D.I.N. — Securing Agentic AI Applications" width="100%" /></p>
+
 # O.D.I.N. — Securing Agentic AI Applications
 ## The Framework for Order, Discipline, Integrity, and Neutrality across the SSDLC
 
-**Author:** Matt Raio  
+**Author:** Matt Raio · Raiolabs LLC  
 **Alignment:** OWASP Secure Pipeline Verification Standard (SPVS) Levels 1–3  
 
 ---
@@ -50,6 +52,8 @@ The same four pillars govern both engineers **building autonomous agents** and d
 ```
 ODIN/
 ├── README.md                                          # Repository documentation & quickstart
+├── ODIN.jpeg                                          # O.D.I.N. hero banner artwork
+├── raiolabsllc.png                                    # Raiolabs LLC logo
 ├── O.D.I.N. - The Framework for Securing Agentic Applications.md  # Core framework whitepaper
 ├── learning_path_90min_guide.md                       # 90-minute practitioner path & facilitator guide
 ├── workshops_overview.md                              # Master 3-tier SPVS curriculum overview
@@ -107,4 +111,6 @@ Note: `dast_redteam_runner.py` and `peer_review_evaluator.py` append hash-chaine
 ## License & Citation
 
 Licensed under the Apache License, Version 2.0.  
-When referencing this curriculum, please cite the **O.D.I.N. Framework & OWASP SPVS Implementation Guide**, Matt Raio.
+When referencing this curriculum, please cite the **O.D.I.N. Framework & OWASP SPVS Implementation Guide**, Matt Raio · Raiolabs LLC.
+
+<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="140" /></p>

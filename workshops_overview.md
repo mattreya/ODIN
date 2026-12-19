@@ -1,3 +1,5 @@
+<p align="center"><img src="ODIN.jpeg" alt="O.D.I.N. — Securing Agentic AI" width="100%" /></p>
+
 # O.D.I.N. & OWASP SPVS Workshop Series: Curriculum Overview
 
 ## Course Architecture: Securing Agentic AI Applications Across the SSDLC
@@ -95,3 +97,5 @@ Accompanying the workshops is a linear **O → D → I → N** student walkthrou
   - [`dast_redteam_runner.py`](dast_redteam_runner.py) — Dynamic prompt injection, egress SSRF, SQL mutation, loop, and mass-mutation test suite.
   - [`peer_review_evaluator.py`](peer_review_evaluator.py) — Independent multi-model peer review evaluator for unbiased viability scoring.
   - [`pipeline_spvs.yml`](pipeline_spvs.yml) — GitHub Actions workflow demonstrating SPVS Level 1, 2, and 3 gating.
+
+<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="120" /></p>

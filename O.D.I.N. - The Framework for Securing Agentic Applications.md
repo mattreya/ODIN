@@ -1,3 +1,5 @@
+<p align="center"><img src="ODIN.jpeg" alt="O.D.I.N. Framework" width="100%" /></p>
+
 # **Securing Agentic AI: The O.D.I.N. Framework & OWASP SPVS**
 
 ## **Integrating Governance, Continuous Verification, and Autonomous Risk Control Across the SSDLC**
@@ -211,3 +213,5 @@ Integrating the O.D.I.N. Framework with the **OWASP Secure Pipeline Verification
 Matt Raio is an industry expert in DevSecOps, enterprise cloud architecture, and secure software development. He is the author of **"Project Self: Strategies to Mastering IT and Coding with Agentic AI,"** a comprehensive guide on leveraging autonomous systems safely and effectively in modern engineering organizations.
 
 As an Adjunct Professor of DevSecOps, Matt focuses his research and teaching on secure software supply chains, pipeline attestation, and the application of governance frameworks like O.D.I.N. and OWASP standards to emerging AI paradigms.
+
+<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="140" /></p>
