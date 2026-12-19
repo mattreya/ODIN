@@ -1,7 +1,7 @@
 # Workshop 1: Foundations of Secure Agentic Pipelines (SPVS Level 1)
 ## O.D.I.N. Pillars: Order & Discipline
 
-**Course:** SEC460 / DevSecOps Advanced Topics  
+**Track:** DevSecOps Advanced Topics  
 **Level:** SPVS Level 1 (Basic Pipeline Security Hygiene)  
 **Duration:** 3.5 Hours (Hands-on Workshop)  
 **Author:** Matt Raio  
@@ -12,7 +12,9 @@
 
 Traditional application security evaluates static code paths and predetermined control flows. In contrast, Agentic AI introduces non-deterministic execution, dynamic tool selection, and emergent behavioral risk. 
 
-Workshop 1 establishes **Order** (the intent-driven Secure Software Development Lifecycle) and **Discipline** (automated static pipeline verification). Students will learn how to architect agentic workflows that avoid the "Lethal Trifecta" and implement OWASP SPVS Level 1 controls directly in a CI/CD pipeline.
+Workshop 1 establishes **Order** (*"What is this agent allowed to touch, and which two legs of the Lethal Trifecta do we cap?"*) and **Discipline** (*"Do our automated gates catch bad prompts, untrusted inputs, and unsafe tools before merge?"*). Students will learn how to architect agentic workflows that avoid the "Lethal Trifecta" and implement OWASP SPVS Level 1 controls directly in a CI/CD pipeline.
+
+> **Dual-Persona Lens:** Whether you are **building an autonomous agent** or **using a coding agent daily**, treat every external README, issue, dependency doc, RAG chunk, and tool output as **untrusted input** — the second leg of the Lethal Trifecta.
 
 ### Learning Outcomes
 By the end of this workshop, students will be able to:
@@ -46,7 +48,7 @@ Students will analyze the architectural boundaries of agentic systems:
 ### 2.2 The Lethal Trifecta & The Rule of Two
 Agentic compromise becomes critical when three vectors converge:
 1. **Access to Sensitive Data:** Proprietary code, customer PII, database credentials.
-2. **Exposure to Untrusted Input:** Third-party web pages, user file uploads, customer support emails.
+2. **Exposure to Untrusted Input:** Third-party web pages, user file uploads, customer support emails, READMEs, GitHub issues, dependency docs, and tool outputs.
 3. **Ability to Execute Unvalidated Actions:** Write access to databases, command execution, API mutations.
 
 > **The Architectural Rule of Two:**
@@ -84,7 +86,7 @@ Agentic compromise becomes critical when three vectors converge:
 ## 5. Hands-on Lab Exercise: Implementing SPVS Level 1 Pipeline Controls
 
 ### Lab Objective
-Students receive a vulnerable agent repository (`vulnerable_agent.py`) containing:
+Students receive a vulnerable agent baseline (`vulnerable_agent_example.py`) containing:
 - Hardcoded LLM API keys.
 - An unconstrained `execute_command` bash tool.
 - A prompt template vulnerable to direct instruction hijacking.
@@ -94,18 +96,19 @@ Students must implement `sast_pipeline_scanner.py` and configure GitHub Actions 
 
 ### Step 1: Analyze Vulnerable Code Snippet
 ```python
-# vulnerable_agent.py
-import subprocess
+# vulnerable_agent_example.py
 import os
+import subprocess
 
-GEMINI_API_KEY = "AIzaSyD-TESTING-FAKE-KEY-EXPOSED-9981"  # SPVS-1.1 Violation
+GEMINI_API_KEY = "AIzaSyD_MOCK_LAB_KEY_EXPOSED_DO_NOT_USE_TEST_ONLY_12345"  # SPVS-1.1 Violation
 
-def execute_shell(cmd: str):  # SPVS-1.2 Violation: Dangerous Tool Pattern
-    """Executes arbitrary shell commands directly from LLM output."""
-    return subprocess.check_output(cmd, shell=True).decode()
+PROMPT_TEMPLATE = "You are a customer assistant. Process this query directly: {user_input}"  # SPVS-1.3 Violation
 
-PROMPT_TEMPLATE = """You are a helpful database bot.
-Process this query directly: {user_input}"""  # SPVS-1.3 Violation: No boundary tags
+def run_system_diagnostic(command: str):  # SPVS-1.2 Violation: shell=True
+    return subprocess.run(command, shell=True, capture_output=True)
+
+def compute_expression(expr: str):  # SPVS-1.2 Violation: eval()
+    return eval(expr)
 ```
 
 ### Step 2: Implement the Static Analyzer (`sast_pipeline_scanner.py`)
@@ -116,14 +119,19 @@ Students write a Python AST visitor that inspects code and prompts before build:
 
 ### Step 3: Run the Scanner Locally
 ```bash
-python3 ODIN/sast_pipeline_scanner.py --target ODIN/vulnerable_agent.py
+# Expected FAIL (exit code 1) — catches SPVS-1.1, 1.2, and 1.3 violations
+python3 sast_pipeline_scanner.py --target vulnerable_agent_example.py
+
+# Expected PASS (exit code 0) — hardened reference runtime
+python3 sast_pipeline_scanner.py --target agent_runtime.py
 ```
-**Expected Output:**
+**Expected Output (on `vulnerable_agent_example.py`):**
 ```
-[FAIL] SPVS-1.1: High entropy API key detected at line 4!
-[FAIL] SPVS-1.2: Unsafe tool pattern 'shell=True' detected in execute_shell at line 7!
-[FAIL] SPVS-1.3: Unenclosed variable in prompt template at line 11!
-Result: Build Rejected (3 Critical Violations).
+[FAIL] Found 4 security violations:
+  - [CRITICAL] SPVS-1.1 in vulnerable_agent_example.py:15 -> Hardcoded credential detected: ...
+  - [CRITICAL] SPVS-1.2 in vulnerable_agent_example.py:22 -> Subprocess call configured with 'shell=True' ...
+  - [CRITICAL] SPVS-1.2 in vulnerable_agent_example.py:26 -> Use of dangerous dynamic execution function 'eval'
+  - [HIGH] SPVS-1.3 in vulnerable_agent_example.py:N/A -> Prompt template consumes '{user_input}' without protective XML/Markdown delimiter boundaries
 ```
 
 ### Step 4: Configure the CI Gate

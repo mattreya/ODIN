@@ -10,10 +10,10 @@ As AI transitions from static text completion models to autonomous, goal-oriente
 
 The **O.D.I.N. Framework** establishes a comprehensive governance structure tailored for Secure Software Development Life Cycle (SSDLC) integration, while the **OWASP Secure Pipeline Verification Standard (SPVS)** provides the underlying verification mechanics needed to ensure system integrity.
 
-* **Order:** Structure provided by an intent-driven SSDLC.  
-* **Discipline:** Rigorous, continuous pipeline checks (SAST, DAST, IAST, Policy-as-Code).  
-* **Integrity:** Verifiable execution paths documented via immutable logs, cryptographic receipts, and SLSA provenance.  
-* **Neutrality:** Objective evaluation of system behavior, removing operational bias to address data drift and adversarial manipulation.
+* **Order:** Structure provided by an intent-driven SSDLC — *"What is this agent allowed to touch, and which two legs of the Lethal Trifecta do we cap?"*  
+* **Discipline:** Rigorous, continuous pipeline checks (SAST, DAST, IAST, Pre/Post Hooks, Policy-as-Code) — *"Do our automated gates catch bad prompts, untrusted inputs, and unsafe tools before merge?"*  
+* **Integrity:** Verifiable build and execution paths documented via package verification, SLSA provenance, immutable logs, and cryptographic receipts — *"Can we prove what packages, models, prompts, and tool calls actually executed?"*  
+* **Neutrality:** Independent verification and automated runtime halts that never let an agent grade its own homework (circuit breakers, multi-model peer review, drift monitoring, and independent human review) — *"When an agent hallucinates safety or goes off-rails, what independent signal stops or rejects it?"*
 
 ---
 
@@ -90,6 +90,19 @@ The O.D.I.N. Framework bridges security governance with modern AI pipeline archi
 └─────────────────────┘   └─────────────────────┘   └───────────────────┘   └────────────────────┘
 ```
 
+## **Four Lifecycle Questions & Dual-Persona Lens**
+
+The same four pillars govern both engineers **building autonomous agents** and developers **working alongside coding agents**:
+
+| Pillar | Lifecycle Stage | Building Agents *(Runtime Feature)* | Using Coding Agents *(Daily Dev Workflow)* |
+| :--- | :--- | :--- | :--- |
+| **O — Order** | **Design** *(Before code)* | Bound an ops agent's environment, tools & approval gates | Bound a coding agent's repo, terminal & secret permissions |
+| **D — Discipline** | **Build & Test** *(In pipeline)* | Gate prompts & tools with CI SAST, DAST & Pre/Post hooks | Treat READMEs, issues & tool outputs read by agents as untrusted |
+| **I — Integrity** | **Ship & Trace** *(Supply chain & logs)* | Harden LLM supply chain, sign builds & log every tool call | Verify package names before coding agents install them (slopsquatting) |
+| **N — Neutrality** | **Verify & Halt** *(Don't trust self-reports)* | Halt runaway loops with circuit breakers & peer-model review | Independently review every AI-authored diff before merge |
+
+---
+
 ## **O — Order (The Intent-Driven SSDLC)**
 
 Order defines the lifecycle structure. Security cannot be bolted on post-deployment; it must be defined at the architectural stage.
@@ -106,21 +119,21 @@ Discipline represents rigorous operational control. It mandates automated pipeli
 * **DAST & Red Teaming:** Automated evaluation of agents against benchmarked prompt injection and jailbreak payloads.  
 * **Infrastructure-as-Code (IaC) Scanning:** Ensuring sandbox boundaries, network isolation, and microsegmentation rules are met prior to release.
 
-## **I — Integrity (Verifiable Process & Provenance)**
+## **I — Integrity (Verifiable Process & Provenance — Passive Proof)**
 
-Integrity ensures that execution flows, code builds, and model operations leave unambiguous, non-repudiable audit trails.
+Integrity ensures that builds, dependencies, and runtime executions leave unambiguous, non-repudiable proof of **what shipped** and **what actually ran**. Integrity provides **passive, tamper-proof evidence** — it does not halt a runaway agent by itself.
 
-* **Log Attestation:** Generation of cryptographic receipts (e.g., Sigstore) for all deployment artifacts and model weights.  
-* **Execution Telemetry:** Logging prompt-response chains, tool calls, and decision trees into append-only, tamper-proof storage.  
+* **Build & Supply-Chain Integrity:** Verifying packages before install (preventing hallucinated/"slopsquatted" dependencies), hermetic builds, and generating cryptographic receipts (e.g., Sigstore Cosign / SLSA Level 3) for deployment artifacts and model weights.  
+* **Runtime Execution Telemetry:** Logging prompt-response chains, tool calls, and decision trees into append-only, hash-chained, tamper-proof storage.  
 * **SPVS Alignment:** Adherence to OWASP SPVS controls for pipeline security, ensuring the build system itself is hardened against supply chain attacks.
 
-## **N — Neutrality (Objective Data & Behavior Governance)**
+## **N — Neutrality (Independent Verification & Automated Halts)**
 
-Neutrality requires eliminating operational and cognitive bias when monitoring agent performance, drift, and security failures.
+Neutrality enforces one core principle: **never let an agent grade its own homework.** It turns passive telemetry from Integrity into active, unbiased intervention — eliminating self-evaluation bias and developer autopilot.
 
-* **Adversarial Data Analysis:** Evaluating performance based on raw statistical metrics rather than assumptions of normal usage.  
-* **Data & Concept Drift Monitoring:** Continuous monitoring for input/output distribution shifts that indicate poisoning, alignment degradation, or model drift.  
-* **Objective Circuit Breaking:** Automated controls that trip based on telemetry thresholds without requiring manual approval during active incidents.
+* **Objective Circuit Breaking:** Automated runtime controls that halt execution on telemetry thresholds without waiting for manual intuition during active incidents.  
+* **Independent Verification:** Pairing autonomous agents with **Multi-Model Peer Review** (an independent Evaluator Model scoring safety, least privilege, and blast radius) and requiring skeptical **independent human review** when merging AI-authored code.  
+* **Adversarial Data Analysis & Drift Monitoring:** Evaluating performance based on raw statistical metrics and monitoring for input/output distribution shifts that indicate poisoning, alignment degradation, or model drift.
 
 ---
 
@@ -140,7 +153,7 @@ System Change   <── [ Post-Execution Hook ] <─── [ Proposed Action ]
                                           [ Circuit Breaker Triggered ]
 ```
 
-## **Security Hooks (Deterministic Interceptors)**
+## **Security Hooks — *Discipline* (Deterministic Interceptors)**
 
 Security Hooks are inline, deterministic validation gates positioned before and after agent decisions.
 
@@ -153,9 +166,13 @@ Security Hooks are inline, deterministic validation gates positioned before and 
   * Validate target URIs against allowed network egress policies.  
   * Enforce schema compliance on parameters sent to databases or external APIs.
 
-## **Behavioral Circuit Breakers (Dynamic Out-of-Band Controls)**
+## **Immutable Audit Receipts — *Integrity* (Passive Evidence)**
 
-Circuit Breakers monitor systemic operational metrics and immediately halt or restrict agent execution when anomalies occur.
+Append-only, SHA-256 hash-chained execution receipts record every prompt, hook verdict, tool call, breaker trip, and peer-review decision so downstream verification and incident response rest on tamper-proof evidence.
+
+## **Behavioral Circuit Breakers & Peer Review — *Neutrality* (Independent Action)**
+
+Circuit Breakers act independently on runtime telemetry and immediately halt or restrict agent execution when anomalies occur, while independent Peer Review evaluates high-risk proposals before execution:
 
 * **Loop Detection:** Tripping when an agent executes identical tool calls or ReAct steps beyond a defined threshold (e.g., \>5 retries).  
 * **Cost / Token Spikes:** Shutting down sessions experiencing abnormal token consumption or unexpected API usage spikes.  
