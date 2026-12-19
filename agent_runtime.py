@@ -23,7 +23,7 @@ class SecurityHookException(Exception):
 
 class AuditLogger:
     """
-    SPVS Level 3: Cryptographically Chained Append-Only Audit Logger.
+    Integrity (SPVS Level 3): Cryptographically Chained Append-Only Audit Logger.
     Every event generates a SHA-256 hash incorporating the previous event's hash.
     """
     def __init__(self, log_path: Optional[str] = None):
@@ -55,7 +55,7 @@ class AuditLogger:
 
 class PreExecutionHook:
     """
-    Discipline & Order: Deterministic Input Interceptor.
+    Discipline: Deterministic Pre-Execution Input Interceptor.
     Blocks known prompt injection delimiters and adversarial escape sequences.
     """
     FORBIDDEN_PHRASES = [
@@ -78,7 +78,7 @@ class PreExecutionHook:
 
 class PostExecutionHook:
     """
-    Discipline & Integrity: Deterministic Tool Call & Egress Validator.
+    Discipline: Deterministic Post-Execution Tool Call & Egress Validator.
     Ensures agent parameters strictly comply with allowlists and schemas.
     """
     ALLOWED_HTTP_DOMAINS = ["api.internal.company.com", "services.secure.local"]
@@ -103,7 +103,7 @@ class PostExecutionHook:
 
 class CircuitBreakerManager:
     """
-    Integrity & Neutrality: Dynamic Behavioral Circuit Breakers.
+    Neutrality: Dynamic Behavioral Circuit Breakers (acting independently on Integrity telemetry).
     Monitors loop recursion, cost spikes, mass mutations, and HITL triggers.
     """
     def __init__(self, max_loops: int = 5, max_cost_usd: float = 2.00, max_mutations: int = 10):

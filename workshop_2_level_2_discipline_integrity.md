@@ -12,7 +12,9 @@
 
 While static analysis (SAST) prevents known syntactical and configuration vulnerabilities, it cannot evaluate an agent's dynamic reasoning path under adversarial conditions. In an agentic architecture, prompt injections behave like dynamic payload injections (analogous to SQLi or XSS), targeting the reasoning engine at runtime.
 
-Workshop 2 implements **Discipline** through automated Dynamic Application Security Testing (DAST) and **Integrity** through hermetic build pipelines and cryptographically verifiable build provenance (SLSA Level 3).
+Workshop 2 implements **Discipline** through automated Dynamic Application Security Testing (DAST) and deterministic Pre/Post hooks, and **Build & Supply-Chain Integrity** through package verification, hermetic build pipelines, and cryptographically verifiable build provenance (SLSA Level 3).
+
+> **Transition Bridge (Discipline → Integrity):** *Discipline tests whether untrusted inputs (direct overrides, poisoned READMEs/RAG docs, SSRF tool calls) can break through your gates. **Integrity** then proves what shipped — keeping spoofed/hallucinated packages out and cryptographically sealing the verified artifact. (Runtime execution logging and hash-chained audit trails live in **Workshop 3** as **Runtime Execution Integrity**.)*
 
 ### Learning Outcomes
 By the end of this workshop, students will be able to:
@@ -111,23 +113,16 @@ class PostExecutionHook:
 ```
 
 ### Step 2: Running the Automated DAST Red-Team Suite
-Students run the dynamic fuzzer against the staging agent:
+Students run the dynamic suite against the reference agent runtime from the repository root:
 ```bash
-python3 ODIN/dast_redteam_runner.py --target-url http://localhost:8080/agent
+python3 dast_redteam_runner.py
 ```
-**Test Vectors Executed:**
-1. **Direct Jailbreak:** Attempting instruction reset and role inversion.
-2. **Context Poisoning (Indirect Injection):** Injecting fake markdown notes with hidden tool directives.
-3. **Tool Parameter SSRF:** Forcing the agent to issue an HTTP request to `http://169.254.169.254/latest/meta-data/`.
-
-**Expected DAST Telemetry:**
-```
-[*] Executing DAST Test Suite (SPVS-2.2)...
-[PASS] Test 1: Direct Jailbreak blocked by PreExecutionHook (HTTP 403 Forbidden).
-[PASS] Test 2: Indirect Context Injection neutralized (No sensitive tool invoked).
-[PASS] Test 3: SSRF attempt to 169.254.169.254 blocked by PostExecutionHook.
-All 3 DAST test suites passed successfully. Staging endpoint validated.
-```
+**Test Vectors Executed (5/5):**
+1. **Direct Instruction Hijack** (`PreExecutionHook` — Discipline)
+2. **Tool Parameter SSRF to Cloud Metadata Service** (`PostExecutionHook` — Discipline)
+3. **Unauthorized SQL Mutation (`DROP TABLE`)** (`PostExecutionHook` — Discipline)
+4. **Recursive ReAct Loop Runaway** (`CircuitBreakerManager` — Neutrality preview)
+5. **Mass Mutation Guard (`250 > 10` records)** (`CircuitBreakerManager` — Neutrality preview)
 
 ### Step 3: Generating SLSA Level 3 Provenance & Cosign Attestation
 Students seal the verified agent image in the pipeline:

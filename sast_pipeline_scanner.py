@@ -139,7 +139,7 @@ def run_sast_scan(target_paths: List[str]) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="O.D.I.N. SPVS Level 1 SAST Scanner")
-    parser.add_argument("--target", nargs="+", default=["ODIN/agent_runtime.py"], help="Files to scan")
+    parser.add_argument("--target", nargs="+", default=["agent_runtime.py"], help="Files to scan")
     args = parser.parse_args()
 
     exit_code = run_sast_scan(args.target)

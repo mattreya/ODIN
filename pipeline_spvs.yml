@@ -29,7 +29,7 @@ jobs:
 
       - name: SPVS-1.1 & 1.2 & 1.3: Run O.D.I.N. Static Security Scanner
         run: |
-          python3 ODIN/sast_pipeline_scanner.py --target ODIN/agent_runtime.py
+          python3 sast_pipeline_scanner.py --target agent_runtime.py
 
       - name: SPVS-1.4: Orchestration Dependency Audit
         run: |
@@ -58,7 +58,7 @@ jobs:
 
       - name: SPVS-2.2 & 2.3: Execute DAST Red-Team Adversarial Suite
         run: |
-          python3 ODIN/dast_redteam_runner.py
+          python3 dast_redteam_runner.py
 
       - name: Install Cosign for Cryptographic Attestation
         uses: sigstore/cosign-installer@v3.4.0
@@ -67,8 +67,8 @@ jobs:
         run: |
           echo "Generating SLSA Level 3 In-Toto Attestation..."
           # Mock signing demonstration using keyless OIDC token
-          sha256sum ODIN/agent_runtime.py > ODIN/agent_runtime.sha256
-          echo "Agent runtime hash sealed: $(cat ODIN/agent_runtime.sha256)"
+          sha256sum agent_runtime.py > agent_runtime.sha256
+          echo "Agent runtime hash sealed: $(cat agent_runtime.sha256)"
 
   # =========================================================================
   # SPVS LEVEL 3: INTEGRITY & NEUTRALITY (PEER REVIEW & RUNTIME ATTESTATION)
@@ -88,15 +88,19 @@ jobs:
 
       - name: SPVS-3.3: Execute Multi-Model Peer Review & Neutrality Benchmark
         run: |
-          python3 ODIN/peer_review_evaluator.py
+          python3 peer_review_evaluator.py
 
       - name: SPVS-3.1: Verify Cryptographic Chain in Audit Logs
         run: |
           echo "Verifying tamper-proof ledger continuity in odin_audit_log.jsonl..."
           python3 -c '
           import json
-          with open("ODIN/odin_audit_log.jsonl") as f:
-              lines = f.readlines()
+          with open("odin_audit_log.jsonl", encoding="utf-8") as f:
+              lines = [line for line in f if line.strip()]
+          assert lines, "Audit log is empty"
+          for idx, line in enumerate(lines, start=1):
+              rec = json.loads(line)
+              assert rec.get("hash") and rec.get("prev_hash"), f"Missing hash chain fields on line {idx}"
           print(f"Verified {len(lines)} hash-chained immutable audit events.")
           '
 
