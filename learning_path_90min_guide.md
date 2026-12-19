@@ -4,6 +4,7 @@
 
 **Framework:** O.D.I.N. (Order, Discipline, Integrity, Neutrality)  
 **Standard Alignment:** OWASP Secure Pipeline Verification Standard (SPVS) Levels 1–3  
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**  
 **Format:** 10 modular units — **5 × 3m concept briefings** + **5 × 15m hands-on exploit-and-fix labs** (**83% hands on**)  
 **Timing:** **90 min** core content · **~102 min** facilitated single sitting · **44 min + 60 min** two-block split  
 
@@ -193,4 +194,12 @@ Read these live between modules or paste them as section intros in any LMS or co
 
 > **Scope note:** Platform-level controls — **SLSA Level 3 provenance, hermetic builds, cryptographic attestation of runtime images, and automated multi-model peer-review infrastructure** — are practiced in Workshops 2–3 and the CI pipeline, not crammed into the 90-minute introductory path.
 
-<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="120" /></p>
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**
+
+<p align="center">
+  <a href="https://github.com/mattreya/ODIN"><img src="raiolabsllc.png" alt="Raiolabs LLC" height="90" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/OWASP/www-project-spvs"><img src="owasp_spvs_logo.png" alt="OWASP SPVS" height="90" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://owasp.org/www-chapter-las-vegas/"><img src="owasp_las_vegas_logo.jpeg" alt="OWASP Las Vegas Chapter" height="90" /></a>
+</p>

@@ -5,6 +5,7 @@
 
 **Author:** Matt Raio · Raiolabs LLC  
 **Alignment:** OWASP Secure Pipeline Verification Standard (SPVS) Levels 1–3  
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**  
 
 ---
 
@@ -54,6 +55,8 @@ ODIN/
 ├── README.md                                          # Repository documentation & quickstart
 ├── ODIN.jpeg                                          # O.D.I.N. hero banner artwork
 ├── raiolabsllc.png                                    # Raiolabs LLC logo
+├── owasp_spvs_logo.png                                # OWASP SPVS official logo
+├── owasp_las_vegas_logo.jpeg                          # OWASP Las Vegas Chapter logo
 ├── O.D.I.N. - The Framework for Securing Agentic Applications.md  # Core framework whitepaper
 ├── learning_path_90min_guide.md                       # 90-minute practitioner path & facilitator guide
 ├── workshops_overview.md                              # Master 3-tier SPVS curriculum overview
@@ -113,4 +116,12 @@ Note: `dast_redteam_runner.py` and `peer_review_evaluator.py` append hash-chaine
 Licensed under the Apache License, Version 2.0.  
 When referencing this curriculum, please cite the **O.D.I.N. Framework & OWASP SPVS Implementation Guide**, Matt Raio · Raiolabs LLC.
 
-<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="140" /></p>
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**
+
+<p align="center">
+  <a href="https://github.com/mattreya/ODIN"><img src="raiolabsllc.png" alt="Raiolabs LLC" height="100" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/OWASP/www-project-spvs"><img src="owasp_spvs_logo.png" alt="OWASP SPVS" height="100" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://owasp.org/www-chapter-las-vegas/"><img src="owasp_las_vegas_logo.jpeg" alt="OWASP Las Vegas Chapter" height="100" /></a>
+</p>

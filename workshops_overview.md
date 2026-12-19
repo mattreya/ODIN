@@ -7,6 +7,7 @@
 **Author & Course Architect:** Matt Raio  
 **Framework:** O.D.I.N. (Order, Discipline, Integrity, Neutrality)  
 **Standard:** OWASP Secure Pipeline Verification Standard (SPVS) v1.0  
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**  
 **Target Audience:** DevSecOps Engineers, AI/MLOps Architects, Security Engineers, Graduate & Practitioner Students  
 
 ---
@@ -98,4 +99,12 @@ Accompanying the workshops is a linear **O → D → I → N** student walkthrou
   - [`peer_review_evaluator.py`](peer_review_evaluator.py) — Independent multi-model peer review evaluator for unbiased viability scoring.
   - [`pipeline_spvs.yml`](pipeline_spvs.yml) — GitHub Actions workflow demonstrating SPVS Level 1, 2, and 3 gating.
 
-<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="120" /></p>
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**
+
+<p align="center">
+  <a href="https://github.com/mattreya/ODIN"><img src="raiolabsllc.png" alt="Raiolabs LLC" height="90" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/OWASP/www-project-spvs"><img src="owasp_spvs_logo.png" alt="OWASP SPVS" height="90" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://owasp.org/www-chapter-las-vegas/"><img src="owasp_las_vegas_logo.jpeg" alt="OWASP Las Vegas Chapter" height="90" /></a>
+</p>

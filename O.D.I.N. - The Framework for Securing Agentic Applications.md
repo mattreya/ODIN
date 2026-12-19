@@ -4,6 +4,8 @@
 
 ## **Integrating Governance, Continuous Verification, and Autonomous Risk Control Across the SSDLC**
 
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**
+
 ---
 
 # **Executive Summary & Core Philosophy**
@@ -214,4 +216,12 @@ Matt Raio is an industry expert in DevSecOps, enterprise cloud architecture, and
 
 As an Adjunct Professor of DevSecOps, Matt focuses his research and teaching on secure software supply chains, pipeline attestation, and the application of governance frameworks like O.D.I.N. and OWASP standards to emerging AI paradigms.
 
-<p align="center"><img src="raiolabsllc.png" alt="Raiolabs LLC" width="140" /></p>
+**Powered by [OWASP SPVS](https://github.com/OWASP/www-project-spvs) by Cameron Walters and the great folks at [OWASP Las Vegas](https://owasp.org/www-chapter-las-vegas/).**
+
+<p align="center">
+  <a href="https://github.com/mattreya/ODIN"><img src="raiolabsllc.png" alt="Raiolabs LLC" height="100" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/OWASP/www-project-spvs"><img src="owasp_spvs_logo.png" alt="OWASP SPVS" height="100" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://owasp.org/www-chapter-las-vegas/"><img src="owasp_las_vegas_logo.jpeg" alt="OWASP Las Vegas Chapter" height="100" /></a>
+</p>
